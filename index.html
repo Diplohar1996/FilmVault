@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FilmVault - Premium Movie Downloads</title>
+    <meta name="description" content="Download the latest movies in 4K HDR quality">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#6366f1",
+                        dark: "#0f172a",
+                        accent: "#f43f5e",
+                        light: "#f8fafc"
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-dark text-light">
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 bg-dark/80 backdrop-blur-md border-b border-dark/20">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <i class="fas fa-film text-primary text-2xl"></i>
+                <h1 class="text-2xl font-bold">Film<span class="gradient-text">Vault</span></h1>
+            </div>
+            
+            <div class="hidden lg:flex items-center space-x-1">
+                <a href="#" class="px-4 py-2 rounded-lg hover:bg-dark/50 transition-all" onclick="event.preventDefault()">
+                    <i class="fas fa-home mr-2"></i> Home
+                </a>
+                <a href="#" class="px-4 py-2 rounded-lg hover:bg-dark/50 transition-all" onclick="event.preventDefault()">
+                    <i class="fas fa-film mr-2"></i> Movies
+                </a>
+                <a href="#" class="px-4 py-2 rounded-lg hover:bg-dark/50 transition-all" onclick="event.preventDefault()">
+                    <i class="fas fa-tv mr-2"></i> TV Shows
+                </a>
+                <a href="#" class="px-4 py-2 rounded-lg hover:bg-dark/50 transition-all" onclick="event.preventDefault()">
+                    <i class="fas fa-fire mr-2"></i> Trending
+                </a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button class="hidden md:flex items-center space-x-2 bg-primary hover:bg-indigo-500 px-4 py-2 rounded-lg transition-all">
+                    <i class="fas fa-user"></i>
+                    <span>Sign In</span>
+                </button>
+                <button class="lg:hidden text-xl p-2 rounded-lg hover:bg-dark/50" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-dark/95 backdrop-blur-sm px-4 py-3 border-t border-dark/20">
+            <div class="flex flex-col space-y-2">
+                <a href="#" class="px-4 py-3 rounded-lg hover:bg-dark/50 transition-all flex items-center" onclick="event.preventDefault()">
+                    <i class="fas fa-home mr-3"></i> Home
+                </a>
+                <a href="#" class="px-4 py-3 rounded-lg hover:bg-dark/50 transition-all flex items-center" onclick="event.preventDefault()">
+                    <i class="fas fa-film mr-3"></i> Movies
+                </a>
+                <a href="#" class="px-4 py-3 rounded-lg hover:bg-dark/50 transition-all flex items-center" onclick="event.preventDefault()">
+                    <i class="fas fa-tv mr-3"></i> TV Shows
+                </a>
+                <a href="#" class="px-4 py-3 rounded-lg hover:bg-dark/50 transition-all flex items-center" onclick="event.preventDefault()">
+                    <i class="fas fa-fire mr-3"></i> Trending
+                </a>
+                <button class="w-full flex items-center justify-center space-x-2 bg-primary hover:bg-indigo-500 px-4 py-3 rounded-lg transition-all mt-2">
+                    <i class="fas fa-user"></i>
+                    <span>Sign In</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="min-h-screen">
+        <!-- Hero Section -->
+        <section class="relative">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/30 to-transparent z-10"></div>
+            <img src="https://picsum.photos/1600/900?random=10" alt="Featured movie" class="w-full h-[70vh] object-cover" loading="lazy">
+            
+            <div class="container mx-auto px-4 relative z-20 -mt-32">
+                <div class="max-w-2xl">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <span class="bg-accent text-dark px-3 py-1 rounded-full text-sm font-bold">4K HDR</span>
+                        <span class="text-light/80">2023</span>
+                        <span class="text-light/80">2h 30m</span>
+                        <span class="text-light/80"><i class="fas fa-star text-yellow-400 mr-1"></i> 8.5</span>
+                    </div>
+                    <h1 class="text-5xl font-bold mb-4">Dune: Part Two</h1>
+                    <p class="text-lg text-light/90 mb-6">Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.</p>
+                    <div class="flex space-x-4">
+                        <button class="bg-primary hover:bg-indigo-500 px-6 py-3 rounded-lg font-bold flex items-center space-x-2 transition-all">
+                            <i class="fas fa-download"></i>
+                            <span>Download Now</span>
+                        </button>
+                        <button class="bg-light/10 hover:bg-light/20 px-6 py-3 rounded-lg font-bold flex items-center space-x-2 transition-all">
+                            <i class="fas fa-play"></i>
+                            <span>Watch Trailer</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trending Now -->
+        <section class="container mx-auto px-4 py-16">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold">
+                    <span class="gradient-text">Trending</span> Now
+                </h2>
+                <a href="#" class="text-primary hover:underline flex items-center" onclick="event.preventDefault()">
+                    View All <i class="fas fa-chevron-right ml-2 text-sm"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+                <!-- Movie cards will be generated here -->
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="container mx-auto px-4 py-16 bg-dark/50 rounded-2xl my-8">
+            <h2 class="text-3xl font-bold mb-8 text-center">
+                Browse by <span class="gradient-text">Category</span>
+            </h2>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <a href="#" class="category-card group" onclick="event.preventDefault()">
+                    <div class="bg-primary/10 group-hover:bg-primary/20 border border-light/10 group-hover:border-primary rounded-xl p-6 transition-all">
+                        <div class="text-center">
+                            <i class="fas fa-explosion text-3xl mb-3 text-accent"></i>
+                            <h3 class="font-semibold">Action</h3>
+                            <p class="text-sm text-light/60">1,240 titles</p>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="#" class="category-card group" onclick="event.preventDefault()">
+                    <div class="bg-primary/10 group-hover:bg-primary/20 border border-light/10 group-hover:border-primary rounded-xl p-6 transition-all">
+                        <div class="text-center">
+                            <i class="fas fa-laugh-squint text-3xl mb-3 text-accent"></i>
+                            <h3 class="font-semibold">Comedy</h3>
+                            <p class="text-sm text-light/60">890 titles</p>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="#" class="category-card group" onclick="event.preventDefault()">
+                    <div class="bg-primary/10 group-hover:bg-primary/20 border border-light/10 group-hover:border-primary rounded-xl p-6 transition-all">
+                        <div class="text-center">
+                            <i class="fas fa-heart text-3xl mb-3 text-accent"></i>
+                            <h3 class="font-semibold">Romance</h3>
+                            <p class="text-sm text-light/60">670 titles</p>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="#" class="category-card group" onclick="event.preventDefault()">
+                    <div class="bg-primary/10 group-hover:bg-primary/20 border border-light/10 group-hover:border-primary rounded-xl p-6 transition-all">
+                        <div class="text-center">
+                            <i class="fas fa-ghost text-3xl mb-3 text-accent"></i>
+                            <h3 class="font-semibold">Horror</h3>
+                            <p class="text-sm text-light/60">520 titles</p>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="#" class="category-card group" onclick="event.preventDefault()">
+                    <div class="bg-primary/10 group-hover:bg-primary/20 border border-light/10 group-hover:border-primary rounded-xl p-6 transition-all">
+                        <div class="text-center">
+                            <i class="fas fa-rocket text-3xl mb-3 text-accent"></i>
+                            <h3 class="font-semibold">Sci-Fi</h3>
+                            <p class="text-sm text-light/60">780 titles</p>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="#" class="category-card group" onclick="event.preventDefault()">
+                    <div class="bg-primary/10 group-hover:bg-primary/20 border border-light/10 group-hover:border-primary rounded-xl p-6 transition-all">
+                        <div class="text-center">
+                            <i class="fas fa-mask text-3xl mb-3 text-accent"></i>
+                            <h3 class="font-semibold">Fantasy</h3>
+                            <p class="text-sm text-light/60">610 titles</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- New Releases -->
+        <section class="container mx-auto px-4 py-16">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold">
+                    New <span class="gradient-text">Releases</span>
+                </h2>
+                <a href="#" class="text-primary hover:underline flex items-center" onclick="event.preventDefault()">
+                    View All <i class="fas fa-chevron-right ml-2 text-sm"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+                <!-- Movie cards will be generated here -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark/80 backdrop-blur-md border-t border-dark/20">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i class="fas fa-film text-primary text-2xl"></i>
+                        <h3 class="text-xl font-bold">Film<span class="gradient-text">Vault</span></h3>
+                    </div>
+                    <p class="text-light/70 mb-4">The ultimate destination for premium movie downloads in stunning 4K HDR quality.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-light/70 hover:text-primary transition-all" onclick="event.preventDefault()">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-light/70 hover:text-primary transition-all" onclick="event.preventDefault()">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-light/70 hover:text-primary transition-all" onclick="event.preventDefault()">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-light/70 hover:text-primary transition-all" onclick="event.preventDefault()">
+                            <i class="fab fa-reddit-alien"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Navigation</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-light/70 hover:text-primary transition-all" onclick="event.preventDefault()">Home</a></li>
+                        <li><a href="#" class="text-light/70 hover:text-primary transition-all" onclick="event.preventDefault()">Movies</a></li>
+                        <li><a href="#" class="text-light/70 hover:text-primary transition-all" onclick="event.preventDefault()">TV Shows</a></li>
+                        <li><a href="#" class="text-light/70 hover:text-primary transition-all" onclick="event.preventDefault()">Trending</a></li>
+                        <li><a href="#" class="text-light/70 hover:text-primary transition-all" onclick="event.preventDefault()">Request Content</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-light/70 hover:text-primary transition-all" onclick="event.preventDefault()">Terms of Service</a></li>
+                        <li><a href="#" class="text-light/70 hover:text-primary transition-all" onclick="event.preventDefault()">Privacy Policy</a></li>
+                        <li><a href="#" class="text-light/70 hover:text-primary transition-all" onclick="event.preventDefault()">DMCA</a></li>
+                        <li><a href="#" class="text-light/70 hover:text-primary transition-all" onclick="event.preventDefault()">Copyright</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
+                    <p class="text-light/70 mb-4">Subscribe to get updates on new releases and special offers.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="bg-dark/50 border border-light/20 text-light px-4 py-3 rounded-l-lg w-full focus:outline-none focus:ring-2 focus:ring-primary">
+                        <button class="bg-primary hover:bg-indigo-500 px-4 py-3 rounded-r-lg transition-all">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-dark/20 mt-12 pt-8 text-center text-light/50">
+                <p>© 2023 FilmVault. All rights reserved. All trademarks and registered trademarks are the property of their respective owners.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
